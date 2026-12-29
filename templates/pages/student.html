@@ -43,47 +43,52 @@
     </div>
 
 
-    <form method="GET"  class="py-4 border border-slate-200">
+    <form method="GET" class="py-4 border border-slate-200">
         <label for="deparment_id" class="text-slate-500 mx-4"> Department:</label>
-        <select name="department_id" id="department_id" class="w-64 border border-slate-200 px-2 py-2 rounded-xl">
-            <option value="" {% if not department_id %} selected {% endif %}>
-                All Department
-            </option>
-            {% for department in departments %}
-            <option value="{{ department.id }}" {% if department_id == department.id|stringformat:"s" %} selected{% endif %}>
-               {{ department.name }}
-            </option>
-            {% endfor %}
-        </select>
+     
+<select name="department_id" id="department_id"
+    class="w-64 border border-slate-200 px-2 py-2 rounded-xl">
+
+    <option value="" {% if not department_id %}selected{% endif %}>
+        All Department
+    </option>
+
+    {% for department in departments %}
+        <option value="{{ department.id }}"
+            {% if department_id == department.id|stringformat:"s" %}
+                selected
+            {% endif %}>
+            {{ department.name }}
+        </option>
+    {% endfor %}
+
+</select>
 
         <label for="gender_id" class="text-slate-500 mx-4"> Gender:</label>
         <select name="gender_id" id="gender_id" class="w-64 border border-slate-200 px-2 py-2 rounded-xl">
             <option value="" {% if not gender_id %} selected {% endif %}>
-                All People
+                GENDER
             </option>
-            
-            <option value="male" {% if gender_id == male  %} selected{% endif %}>
-               male
+
+            <option value="male" {% if gender_id == male %} selected{% endif %}>
+                male
             </option>
-           
-            <option value="famale" {% if gender_id == famale  %} selected{% endif %}>
-              famale
+
+            <option value="famale" {% if gender_id == famale %} selected{% endif %}>
+                famale
             </option>
-            <option value="other" {% if gender_id == other  %} selected{% endif %}>
-              other
+            <option value="other" {% if gender_id == other %} selected{% endif %}>
+                other
             </option>
         </select>
-        
-        
-        <button type="submit" class="text-brand-700 border float-right border-brand-700 px-2 rounded-md mx-4 hover:text-blue-600"> Filter</button>
+
+
+        <button type="submit"
+            class="text-brand-700 border float-right border-brand-700 px-2 rounded-md mx-4 hover:text-blue-600">
+            Filter</button>
 
     </form>
 
-    
-
-
-
-    
 
 
     <!-- Messages -->
@@ -140,7 +145,7 @@
                         <th class="px-6 py-4">Email</th>
                         <th class="px-6 py-4">Subject</th>
                         <th class="px-6 py-4">Deperment</th>
-                        <th class="px-6 py-4">Gender</th>                        
+                        <th class="px-6 py-4">Gender</th>
                         <th class="px-6 py-4">City</th>
                         <th class="px-6 py-4 text-center">Action</th>
                     </tr>
@@ -207,7 +212,7 @@
                             {{ student.deparment.name|default:"No Department" }}
                         </td>
 
-                         <td class="px-6 py-4">
+                        <td class="px-6 py-4">
 
                             {% if student.gender == 'male' %}
 
@@ -217,13 +222,13 @@
 
                             {% elif student.gender == 'female' %}
 
-                           
+
                             <span class="rounded-full bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700">
                                 {{ student.get_gender_display }}
                             </span>
 
                             {% else %}
-                                pass
+                            1/2 😁
 
                             {% endif %}
 
@@ -235,52 +240,24 @@
 
                         <!-- Actions -->
                         <td class="px-6 py-4">
-
                             <div class="flex items-center justify-center gap-2">
 
-                                <!-- View -->
-                                {% if perms.base.view_student %}
-
                                 <a href="{% url 'stu_view' student.id %}"
-                                    class="rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 px-3 py-2 text-xs font-semibold">
-
-                                    <i class="fa-solid fa-eye"></i>
+                                    class="rounded-lg bg-indigo-50 text-indigo-600 px-3 py-2 text-xs font-semibold">
                                     View
-
                                 </a>
-
-                                {% endif %}
-
-
-                                <!-- Edit -->
-                                {% if perms.base.change_student %}
 
                                 <a href="{% url 'stu_update' student.id %}"
-                                    class="rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 px-3 py-2 text-xs font-semibold">
-
-                                    <i class="fa-solid fa-pen"></i>
+                                    class="rounded-lg bg-blue-50 text-blue-600 px-3 py-2 text-xs font-semibold">
                                     Edit
-
                                 </a>
-
-                                {% endif %}
-
-
-                                <!-- Delete -->
-                                {% if perms.base.delete_student %}
 
                                 <a href="{% url 'stu_delete' student.id %}"
-                                    class="rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 px-3 py-2 text-xs font-semibold">
-
-                                    <i class="fa-solid fa-trash"></i>
+                                    class="rounded-lg bg-rose-50 text-rose-600 px-3 py-2 text-xs font-semibold">
                                     Delete
-
                                 </a>
 
-                                {% endif %}
-
                             </div>
-
                         </td>
 
                     </tr>
