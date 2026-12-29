@@ -1,0 +1,713 @@
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+
+<link rel="icon" type="image/jpeg" href="{% static 'images/logo.png' %}">
+
+    <title>{% block title %}{% endblock %} | COLLEGE </title>
+</head>
+
+<body class="font-serif">
+    {% load static %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+    nav {
+        font-family: 'Geist', sans-serif;
+    }
+
+    .nav-dropdown {
+        transform-origin: top;
+    }
+
+    #mobileMenu {
+        transition: all 0.3s ease;
+    }
+</style>
+
+
+<nav class="bg-white px-5 md:px-10 lg:px-16 xl:px-24 py-4
+            fixed top-0 left-0 w-full shadow-sm z-50">
+
+    <!-- MAIN NAVBAR -->
+    <div class="flex items-center justify-between gap-4">
+
+        <!-- LOGO -->
+
+        <!-- PREMIUM COLLEGE LOGO -->
+        <a href="" class="flex items-center gap-3 group shrink-0">
+
+            <!-- LOGO IMAGE -->
+            <div class="relative w-14 h-14 rounded-2xl
+                bg-gradient-to-br from-blue-500
+                via-blue-700 to-indigo-900
+                p-[2px] shadow-lg
+                shadow-blue-500/30
+                group-hover:shadow-blue-500/50
+                transition-all duration-300
+                group-hover:scale-105">
+
+                <div class="w-full h-full rounded-2xl
+                     flex items-center
+                    justify-center overflow-hidden">
+
+                    <img src="{% static 'images/logo.jpg' %}" alt="ARAKKHA COLLEGE Logo" class="w-full h-full object-contain
+                        object-cover
+                        group-hover:scale-110
+                        transition-transform duration-500">
+
+                </div>
+            </div>
+
+            <!-- BRAND NAME -->
+            <div class="flex flex-col justify-center">
+
+                <span class="text-lg md:text-xl
+                     font-extrabold tracking-wide
+                     text-slate-900 leading-tight
+                     group-hover:text-blue-700
+                     transition-colors duration-300">
+
+                    Customer
+
+
+                </span>
+
+                <span class="text-[9px] md:text-[10px]
+                     font-bold tracking-[0.2em]
+                     text-blue-600 uppercase mt-1">
+
+                    Service
+
+                </span>
+
+                <div class="w-12 h-[2px] mt-1
+                    bg-gradient-to-r
+                    from-blue-600 to-transparent
+                    rounded-full">
+                </div>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- DESKTOP NAVIGATION -->
+        <div class="hidden md:flex items-center gap-6 lg:gap-9">
+
+
+            <!-- HOME -->
+            <a href="" class="text-sm transition
+
+               {% if request.resolver_match.url_name == 'home' %}
+                   text-blue-600 font-bold
+               {% else %}
+                   text-slate-600 hover:text-blue-600
+               {% endif %}">
+
+                Home
+
+            </a>
+
+
+            <!-- ABOUT -->
+            <a href="" class="text-sm transition
+
+               {% if request.resolver_match.url_name == 'about' %}
+                   text-blue-600 font-bold
+               {% else %}
+                   text-slate-600 hover:text-blue-600
+               {% endif %}">
+
+                About
+
+            </a>
+
+
+            <!-- PROGRAMS DROPDOWN -->
+            <div class="relative group">
+
+                <a href="" class="flex items-center gap-1.5 py-3
+                          text-sm transition
+
+                   {% if request.resolver_match.url_name == 'programs' or request.resolver_match.url_name == 'program_detail' %}
+                       text-blue-600 font-bold
+                   {% else %}
+                       text-slate-600 hover:text-blue-600
+                   {% endif %}">
+
+                    Programs
+
+                    <svg class="transition-transform duration-300
+                                group-hover:rotate-180" width="10" height="6" viewBox="0 0 10 6" fill="none">
+
+                        <path d="m1 1 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+
+                    </svg>
+
+                </a>
+
+
+                <!-- DROPDOWN MENU -->
+                <div class="nav-dropdown absolute top-full left-0 mt-2.5
+                            w-72 bg-white/95 backdrop-blur-xl
+                            border border-slate-200/80 rounded-xl
+                            shadow-xl shadow-slate-900/10 p-2 z-50
+
+                            opacity-0 invisible translate-y-2 scale-95
+                            group-hover:opacity-100
+                            group-hover:visible
+                            group-hover:translate-y-0
+                            group-hover:scale-100
+
+                            transition-all duration-200">
+
+
+                    <div class="px-3 pt-2 pb-3 mb-1
+                                border-b border-slate-100">
+
+                        <p class="text-[9px] font-bold
+                                  tracking-[0.18em]
+                                  uppercase text-blue-600">
+
+                            ACADEMIC PROGRAMS
+
+                        </p>
+
+                        <h3 class="text-sm font-bold
+                                   text-slate-800 mt-1">
+
+                            Explore Our Programs
+
+                        </h3>
+
+                    </div>
+
+
+                    <div class="space-y-1 max-h-72 overflow-y-auto">
+
+                        {% for program in programs %}
+
+                        <a href="" class="flex items-center gap-2.5
+                                  px-2.5 py-2 rounded-lg
+                                  text-slate-600
+                                  hover:bg-blue-50
+                                  hover:text-blue-700
+                                  hover:translate-x-1
+                                  transition-all duration-200">
+
+                            <span class="flex items-center
+                                         justify-center
+                                         w-8 h-8 rounded-lg
+                                         bg-blue-50 text-blue-600">
+
+                                <i class="fas fa-graduation-cap text-xs"></i>
+
+                            </span>
+
+                            <span class="flex-1 text-[13px] font-semibold">
+
+                                {{ program.title }}
+
+                            </span>
+
+                            <i class="fas fa-arrow-right
+                                      text-[10px] opacity-40"></i>
+
+                        </a>
+
+                        {% empty %}
+
+                        <div class="py-6 text-center">
+
+                            <i class="fas fa-book-open
+                                      text-2xl text-slate-300"></i>
+
+                            <p class="text-xs font-semibold
+                                      text-slate-500 mt-2">
+
+                                No Programs Available
+
+                            </p>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="mt-2 pt-2 border-t border-slate-100">
+
+                        <a href="" class="block py-2 text-center
+                                  text-xs font-bold
+                                  text-blue-600 hover:bg-blue-50
+                                  rounded-lg transition">
+
+                            VIEW ALL PROGRAMS
+                            <i class="fas fa-arrow-right ml-1"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADMISSIONS -->
+            <a href="" class="text-sm transition
+
+               {% if request.resolver_match.url_name == 'admissions' %}
+                   text-blue-600 font-bold
+               {% else %}
+                   text-slate-600 hover:text-blue-600
+               {% endif %}">
+
+                Admissions
+
+            </a>
+
+            <!-- News -->
+            <a href="" class="text-sm transition
+
+               {% if request.resolver_match.url_name == 'new' %}
+                   text-blue-600 font-bold
+               {% else %}
+                   text-slate-600 hover:text-blue-600
+               {% endif %}">
+
+                News
+
+            </a>
+
+            <!-- CONTACT -->
+            <a href="" class="text-sm transition
+
+               {% if request.resolver_match.url_name == 'contact' %}
+                   text-blue-600 font-bold
+               {% else %}
+                   text-slate-600 hover:text-blue-600
+               {% endif %}">
+
+                Contact
+
+            </a>
+
+        </div>
+
+
+        <!-- AUTHENTICATION DESKTOP -->
+        <div class="hidden md:flex items-center gap-3">
+
+            {% if user.is_authenticated %}
+
+            <!-- USER DROPDOWN -->
+            <div class="relative group">
+
+                <button type="button" class="flex items-center gap-2.5 px-3 py-2
+                   rounded-xl border border-slate-200
+                   hover:border-blue-300 hover:bg-blue-50
+                   transition-all duration-300">
+
+                    <div class="w-9 h-9 rounded-full
+                        bg-gradient-to-br from-blue-500 to-indigo-700
+                        flex items-center justify-center
+                        text-white font-bold shadow-md">
+
+                        {{ user.username|first|upper }}
+
+                    </div>
+
+                    <div class="text-left">
+                        <p class="text-xs font-bold text-slate-800">
+                            {{ user.username }}
+                        </p>
+
+                        <p class="text-[10px] text-green-600 font-semibold">
+                            ● Online
+                        </p>
+                    </div>
+
+                    <i class="fas fa-chevron-down text-xs
+                      text-slate-400
+                      group-hover:rotate-180
+                      transition-transform"></i>
+
+                </button>
+
+                <!-- DROPDOWN -->
+                <div class="absolute right-0 top-full mt-3 w-60
+                    bg-white rounded-2xl shadow-2xl
+                    border border-slate-100 p-2
+                    opacity-0 invisible translate-y-2
+                    group-hover:opacity-100
+                    group-hover:visible
+                    group-hover:translate-y-0
+                    transition-all duration-300 z-50">
+
+                    <div class="px-4 py-3 border-b border-slate-100">
+
+                        <p class="text-sm font-bold text-slate-800">
+                            {{ user.username }}
+                        </p>
+
+                        <p class="text-xs text-slate-400">
+                            {{ user.email }}
+                        </p>
+
+                    </div>
+
+                    <a href="{% url 'dashboard' %}" class="flex items-center gap-3 px-4 py-3
+                      text-sm text-slate-600
+                      hover:bg-blue-50 hover:text-blue-600
+                      rounded-xl transition">
+
+                        <i class="fas fa-th-large"></i>
+                        Dashboard
+
+                    </a>
+
+                    <div class="border-t border-slate-100 my-1"></div>
+
+                    <form method="POST" action="">
+                        {% csrf_token %}
+
+                        <button type="submit" class="w-full flex items-center gap-3
+                           px-4 py-3 text-sm font-semibold
+                           text-red-500 hover:bg-red-50
+                           rounded-xl transition">
+
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <!-- LOGIN BUTTON -->
+            <a href="" class="flex items-center gap-2 px-5 py-2.5
+              rounded-xl text-sm font-bold
+              text-blue-700 bg-blue-50
+              border border-blue-100
+              hover:bg-blue-100
+              hover:-translate-y-0.5
+              transition-all duration-300">
+
+                <i class="fas fa-sign-in-alt"></i>
+                Login
+
+            </a>
+
+            <!-- REGISTER BUTTON -->
+            <a href="" class="flex items-center gap-2 px-5 py-2.5
+              rounded-xl text-sm font-bold
+              text-white bg-gradient-to-r
+              from-blue-600 to-indigo-700
+              shadow-lg shadow-blue-500/25
+              hover:shadow-blue-500/40
+              hover:-translate-y-0.5
+              transition-all duration-300">
+
+                <i class="fas fa-user-plus"></i>
+                Register
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- MOBILE HAMBURGER -->
+        <button type="button" id="menuButton" onclick="toggleMenu()" aria-label="Toggle navigation"
+            aria-expanded="false" aria-controls="mobileMenu" class="md:hidden flex flex-col
+                       justify-center gap-1.5
+                       p-2 rounded-lg
+                       hover:bg-slate-100 transition">
+
+            <span id="bar1" class="block w-6 h-0.5 bg-slate-800
+                         transition-all duration-300"></span>
+
+            <span id="bar2" class="block w-6 h-0.5 bg-slate-800
+                         transition-all duration-300"></span>
+
+            <span id="bar3" class="block w-6 h-0.5 bg-slate-800
+                         transition-all duration-300"></span>
+
+        </button>
+
+    </div>
+
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="hidden md:hidden flex-col gap-2
+                pt-5 mt-4 border-t border-slate-100">
+
+
+        <!-- MOBILE SEARCH -->
+        <form action="" method="GET" class="relative mb-3">
+
+            <input type="search" name="search" value="{{ request.GET.search|default:'' }}" placeholder="Search..."
+                class="w-full h-11 rounded-lg
+                          border border-slate-200
+                          bg-slate-50 px-4 pr-12
+                          text-sm outline-none
+                          focus:border-blue-500
+                          focus:ring-2
+                          focus:ring-blue-100">
+
+            <button type="submit" class="absolute right-4 top-3
+                           text-slate-400">
+
+                <i class="fas fa-search"></i>
+
+            </button>
+
+        </form>
+
+
+        <!-- MOBILE HOME -->
+        <a href="" onclick="closeMenu()" class="block px-4 py-3 rounded-lg text-sm
+
+           {% if request.resolver_match.url_name == 'home' %}
+               text-blue-600 bg-blue-50 font-semibold
+           {% else %}
+               text-slate-600 hover:bg-slate-50
+           {% endif %}">
+
+            Home
+
+        </a>
+
+
+        <!-- MOBILE ABOUT -->
+        <a href="" onclick="closeMenu()" class="block px-4 py-3 rounded-lg
+                  text-sm text-slate-600
+                  hover:bg-slate-50">
+
+            About
+
+        </a>
+
+
+        <!-- MOBILE PROGRAMS -->
+        <details class="group">
+
+            <summary class="flex items-center
+                            justify-between px-4 py-3
+                            rounded-lg text-sm
+                            text-slate-600
+                            hover:bg-slate-50
+                            cursor-pointer list-none">
+
+                Programs
+
+                <i class="fas fa-chevron-down
+                          text-xs transition-transform
+                          group-open:rotate-180"></i>
+
+            </summary>
+
+
+            <div class="pl-4 mt-1
+                        border-l-2 border-blue-100 ml-5">
+
+                {% for program in navbar_programs %}
+
+                <a href="{{ program.get_absolute_url }}" onclick="closeMenu()" class="flex items-center gap-2
+                          px-4 py-2.5 text-sm
+                          text-slate-500
+                          hover:text-blue-600">
+
+                    <i class="fas fa-graduation-cap
+                              text-blue-500"></i>
+
+                    {{ program.title }}
+
+                </a>
+
+                {% empty %}
+
+                <p class="px-4 py-2 text-sm text-slate-400">
+
+                    No Programs Available
+
+                </p>
+
+                {% endfor %}
+
+
+                <a href="" onclick="closeMenu()" class="block px-4 py-3
+                          text-sm font-bold
+                          text-blue-600">
+
+                    View All Programs
+
+                </a>
+
+            </div>
+
+        </details>
+
+
+        <!-- MOBILE ADMISSIONS -->
+        <a href="" onclick="closeMenu()" class="block px-4 py-3 rounded-lg
+                  text-sm text-slate-600
+                  hover:bg-slate-50">
+
+            Admissions
+
+        </a>
+
+
+        <!-- MOBILE CONTACT -->
+        <a href="" onclick="closeMenu()" class="block px-4 py-3 rounded-lg
+                  text-sm text-slate-600
+                  hover:bg-slate-50">
+
+            Contact
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    const menu = document.getElementById('mobileMenu');
+
+    const menuButton = document.getElementById('menuButton');
+
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+
+
+    // TOGGLE MOBILE MENU
+    function toggleMenu() {
+
+        const isOpen = menu.classList.contains('hidden');
+
+        menu.classList.toggle('hidden', !isOpen);
+        menu.classList.toggle('flex', isOpen);
+
+        menuButton.setAttribute(
+            'aria-expanded',
+            String(isOpen)
+        );
+
+        bar1.style.transform = isOpen
+            ? 'translateY(8px) rotate(45deg)' : '';
+
+        bar2.style.opacity = isOpen ? '0' : '1';
+
+        bar3.style.transform = isOpen
+            ? 'translateY(-8px) rotate(-45deg)' : '';
+
+    }
+
+
+    // CLOSE MOBILE MENU
+    function closeMenu() {
+
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+
+        menuButton.setAttribute(
+            'aria-expanded',
+            'false'
+        );
+
+        bar1.style.transform = '';
+        bar2.style.opacity = '1';
+        bar3.style.transform = '';
+
+    }
+
+
+    // ESCAPE KEY
+    document.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape') {
+            closeMenu();
+        }
+
+    });
+
+
+    // WINDOW RESIZE
+    window.addEventListener('resize', function () {
+
+        if (window.innerWidth >= 768) {
+            closeMenu();
+        }
+
+    });
+
+</script>
+    <main class="pt-24">
+        {% block content %}
+
+        {% endblock %}
+    </main>
+   {% load static %}
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<footer class="px-6 md:px-16 lg:px-24 xl:px-32 pt-8 w-full text-gray-500 ">
+    <div class="flex flex-col md:flex-row justify-between w-full gap-10 border-b border-gray-500/30 pb-6">
+        <div class="md:max-w-96">
+           ERROR_MAN
+            <p class="mt-6 text-sm">
+                လုံးဝ ရောင်းအားအကောင်းဆုံး  dashboard
+            </p>
+        </div>
+        <div class="flex-1 flex items-start md:justify-end gap-20">
+            <div>
+                <h2 class="font-semibold mb-5 text-gray-800">အယင်လားရန်</h2>
+                <ul class="text-sm space-y-2">
+                    <li><a href="">Home</a></li>
+                    <li><a href="">About us</a></li>
+                    <li><a href="">admissions</a></li>
+                    <li><a href="">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="font-semibold text-gray-800 mb-5">သတင်းလွှာ</h2>
+                <div class="text-sm space-y-2">
+                    <p>နောက်ဆုံးရ စျီးကို သိဟိနိုင်ရန် စာရင်းသွင်းပါ။</p>
+                    <div class="flex items-center gap-2 pt-4">
+                        <input class="border border-gray-500/30 placeholder-gray-500 focus:ring-2 ring-indigo-600 outline-none w-full max-w-64 h-9 rounded px-2" type="email" placeholder="Enter your email">
+                        <button class="bg-blue-600 w-24 h-9 text-white rounded">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p class="pt-4 text-center text-xs md:text-sm pb-5">
+        © 2026 Customer of Service <a href="https://prebuiltui.com">  ❤️</a>. All Right Reserved.
+    </p>
+</footer> 
+</body>
+
+</html>

@@ -1,0 +1,463 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Admin Panel</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #F8FAFC;
+        }
+
+        .sidebar {
+            background: #FFFFFF;
+            border-right: 1px solid #E8EDF5;
+        }
+
+        .menu-item {
+            color: #64748B;
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover,
+        .menu-active {
+            background: #EEF2FF;
+            color: #4F46E5;
+        }
+
+        .menu-active {
+            font-weight: 700;
+        }
+
+        .dashboard-card {
+            background: #FFFFFF;
+            border: 1px solid #E8EDF5;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        .welcome-banner {
+            background: linear-gradient(120deg, #4F46E5, #6366F1);
+        }
+
+        .primary-text {
+            color: #4F46E5;
+        }
+
+        .logout-btn {
+            color: #DC2626;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #FEF2F2;
+            color: #B91C1C;
+        }
+
+        .table-row:hover {
+            background: #F8FAFC;
+        }
+
+        .table-header {
+            background: #F8FAFC;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="sidebar w-64 text-slate-700 hidden md:flex flex-col p-5">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3 mb-10">
+
+            <div class="w-11 h-11 rounded-xl bg-indigo-50
+                        flex items-center justify-center">
+
+                <img src="{% static 'images/logo.jpg' %}"
+                     class="w-9 h-9 rounded-lg object-cover"
+                     alt="Logo">
+
+            </div>
+
+            <div>
+                <h2 class="font-bold text-lg text-slate-900">
+                    Admin Panel
+                </h2>
+
+                <p class="text-xs text-slate-400">
+                    Management System
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Main Menu -->
+        <p class="text-xs text-slate-400 uppercase font-bold mb-3 tracking-wider">
+            Main Menu
+        </p>
+
+        <nav class="space-y-2">
+
+            <a href="{% url 'dashboard' %}"
+               class="menu-item menu-active flex items-center gap-3 p-3 rounded-xl">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a href="{% url 'analytics' %}"
+               class="menu-item flex items-center gap-3 p-3 rounded-xl">
+                <span>📈</span> Analytics
+            </a>
+
+            <a href="{% url 'orders' %}"
+               class="menu-item flex items-center gap-3 p-3 rounded-xl">
+                <span>📦</span> Orders
+            </a>
+
+            <a href="{% url 'customers' %}"
+               class="menu-item flex items-center gap-3 p-3 rounded-xl">
+                <span>👥</span> Customers
+            </a>
+
+            <a href="{% url 'products' %}"
+               class="menu-item flex items-center gap-3 p-3 rounded-xl">
+                <span>🛍️</span> Products
+            </a>
+
+            <a href="{% url 'category' %}"
+               class="menu-item flex items-center gap-3 p-3 rounded-xl">
+                <span>📁</span> Category
+            </a>
+
+            <a href="{% url 'reports' %}"
+               class="menu-item flex items-center gap-3 p-3 rounded-xl">
+                <span>📋</span> Reports
+            </a>
+
+        </nav>
+
+        <!-- Logout -->
+        <div class="mt-auto pt-6 border-t border-slate-100">
+
+            <form method="POST" action="{% url 'user_logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                    class="logout-btn w-full flex items-center gap-3 p-3 rounded-xl font-semibold">
+
+                    <span>🚪</span> Logout
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0">
+
+        <!-- Navbar -->
+        <header class="bg-white border-b border-slate-100
+                       px-5 md:px-8 py-4
+                       flex items-center justify-between">
+
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-slate-900">
+                    Dashboard
+                </h1>
+
+                <p class="text-sm text-slate-500 mt-1">
+                    Welcome to your management system
+                </p>
+            </div>
+
+            <!-- User Profile -->
+            <div class="flex items-center gap-3">
+
+                <div class="text-right hidden sm:block">
+
+                    <p class="text-sm font-bold text-slate-800">
+                        {{ request.user.username }}
+                    </p>
+
+                    <p class="text-xs text-slate-400">
+                        Administrator
+                    </p>
+
+                </div>
+
+                <div class="w-11 h-11 rounded-full bg-indigo-50
+                            flex items-center justify-center
+                            text-indigo-700 font-bold border border-indigo-100">
+
+                    {{ request.user.username|first|upper }}
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Body -->
+        <div class="p-5 md:p-8">
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner rounded-2xl p-7
+                        text-white mb-8 shadow-md">
+
+                <h2 class="text-2xl md:text-3xl font-extrabold">
+                    Welcome to Dashboard 👋
+                </h2>
+
+                <p class="mt-3 text-indigo-100">
+                    Hello, {{ request.user.username }}!
+                    Welcome back to your admin panel.
+                </p>
+
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+                <!-- Total Orders -->
+                <div class="dashboard-card p-6 rounded-2xl">
+
+                    <div class="flex items-center justify-between">
+
+                        <p class="text-slate-500 text-sm font-medium">
+                            Total Orders
+                        </p>
+
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50
+                                    flex items-center justify-center text-xl">
+                            📦
+                        </div>
+
+                    </div>
+
+                    <h3 class="text-3xl font-extrabold text-slate-900 mt-4">
+                        {{ orders.count }}
+                    </h3>
+
+                    <p class="text-indigo-600 text-sm mt-2">
+                        All orders
+                    </p>
+
+                </div>
+
+
+                <!-- Paid Orders -->
+                <div class="dashboard-card p-6 rounded-2xl">
+
+                    <div class="flex items-center justify-between">
+
+                        <p class="text-slate-500 text-sm font-medium">
+                            Paid Orders
+                        </p>
+
+                        <div class="w-11 h-11 rounded-xl bg-green-50
+                                    flex items-center justify-center text-xl">
+                            💰
+                        </div>
+
+                    </div>
+
+                    <h3 class="text-3xl font-extrabold text-slate-900 mt-4">
+                        {{ orders|length }}
+                    </h3>
+
+                    <p class="text-green-600 text-sm mt-2">
+                        Order records
+                    </p>
+
+                </div>
+
+
+                <!-- Account -->
+                <div class="dashboard-card p-6 rounded-2xl">
+
+                    <div class="flex items-center justify-between">
+
+                        <p class="text-slate-500 text-sm font-medium">
+                            Account
+                        </p>
+
+                        <div class="w-11 h-11 rounded-xl bg-blue-50
+                                    flex items-center justify-center text-xl">
+                            👤
+                        </div>
+
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-slate-900 mt-4">
+                        Active
+                    </h3>
+
+                    <p class="text-green-600 text-sm mt-2">
+                        Login successful
+                    </p>
+
+                </div>
+
+
+                <!-- User -->
+                <div class="dashboard-card p-6 rounded-2xl">
+
+                    <div class="flex items-center justify-between">
+
+                        <p class="text-slate-500 text-sm font-medium">
+                            User
+                        </p>
+
+                        <div class="w-11 h-11 rounded-xl bg-purple-50
+                                    flex items-center justify-center text-xl">
+                            👥
+                        </div>
+
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-slate-900 mt-4 truncate">
+                        {{ request.user.username }}
+                    </h3>
+
+                    <p class="text-indigo-600 text-sm mt-2">
+                        Current account
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Recent Orders -->
+            <div class="dashboard-card rounded-2xl mt-8 overflow-hidden">
+
+                <div class="p-6 flex items-center justify-between">
+
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">
+                            Recent Orders
+                        </h3>
+
+                        <p class="text-sm text-slate-400 mt-1">
+                            Your latest order activities
+                        </p>
+                    </div>
+
+                    <a href="{% url 'orders' %}"
+                       class="primary-text text-sm font-bold hover:text-indigo-800">
+
+                        View All →
+
+                    </a>
+
+                </div>
+
+
+                <!-- Table -->
+                <div class="overflow-x-auto">
+
+                    <table class="w-full text-sm text-left">
+
+                        <thead class="table-header text-slate-500">
+
+                            <tr>
+                                <th class="px-6 py-4 font-semibold">Order ID</th>
+                                <th class="px-6 py-4 font-semibold">Customer</th>
+                                <th class="px-6 py-4 font-semibold">Amount</th>
+                                <th class="px-6 py-4 font-semibold">Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-100">
+
+                            {% for order in orders|slice:":5" %}
+
+                            <tr class="table-row">
+
+                                <td class="px-6 py-4 font-semibold text-slate-800">
+                                    {{ order.order_id }}
+                                </td>
+
+                                <td class="px-6 py-4 text-slate-600">
+                                    {{ order.customer }}
+                                </td>
+
+                                <td class="px-6 py-4 text-slate-700 font-medium">
+                                    {{ order.amount }}
+                                </td>
+
+                                <td class="px-6 py-4">
+
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold
+                                        {% if order.status == 'Paid' %}
+                                            bg-green-50 text-green-700
+                                        {% else %}
+                                            bg-yellow-50 text-yellow-700
+                                        {% endif %}">
+
+                                        {{ order.status }}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="4"
+                                    class="text-center py-10 text-slate-400">
+
+                                    No orders available.
+
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

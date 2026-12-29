@@ -1,0 +1,329 @@
+{% extends 'common.html' %}
+
+{% block title %}Students | ERROR Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="space-y-6">
+
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mx-5">
+
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">
+                Students
+            </h1>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Manage and track all student information.
+            </p>
+        </div>
+
+
+        <a href="{% url 'deperment' %}"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 transition">
+
+            <i class="fa-solid fa-plus"></i>
+            Add deperment
+
+        </a>
+
+
+
+        {% if perms.base.add_student %}
+        <a href="{% url 'stu_create' %}"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 transition">
+
+            <i class="fa-solid fa-plus"></i>
+            Add Students
+
+        </a>
+        {% endif %}
+
+    </div>
+
+
+    <form method="GET"  class="py-4 border border-slate-200">
+        <label for="deparment_id" class="text-slate-500 mx-4"> Department:</label>
+        <select name="department_id" id="department_id" class="w-64 border border-slate-200 px-2 py-2 rounded-xl">
+            <option value="" {% if not department_id %} selected {% endif %}>
+                All Department
+            </option>
+            {% for department in departments %}
+            <option value="{{ department.id }}" {% if department_id == department.id|stringformat:"s" %} selected{% endif %}>
+               {{ department.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="gender_id" class="text-slate-500 mx-4"> Gender:</label>
+        <select name="gender_id" id="gender_id" class="w-64 border border-slate-200 px-2 py-2 rounded-xl">
+            <option value="" {% if not gender_id %} selected {% endif %}>
+                All People
+            </option>
+            
+            <option value="male" {% if gender_id == male  %} selected{% endif %}>
+               male
+            </option>
+           
+            <option value="famale" {% if gender_id == famale  %} selected{% endif %}>
+              famale
+            </option>
+            <option value="other" {% if gender_id == other  %} selected{% endif %}>
+              other
+            </option>
+        </select>
+        
+        
+        <button type="submit" class="text-brand-700 border float-right border-brand-700 px-2 rounded-md mx-4 hover:text-blue-600"> Filter</button>
+
+    </form>
+
+    
+
+
+
+    
+
+
+    <!-- Messages -->
+    {% if messages %}
+    {% for message in messages %}
+    <div class="mx-5 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-700">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+
+    <!-- Students Table -->
+    <div class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm mx-5">
+
+        <!-- Table Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6">
+
+            <div>
+                <h2 class="text-lg font-bold text-slate-900">
+                    Students
+                </h2>
+
+                <p class="mt-1 text-sm text-slate-500">
+                    View and manage your students
+                </p>
+            </div>
+
+            <!-- Search -->
+            <form method="GET" action="{% url 'student' %}" class="flex gap-2">
+
+                <input type="text" name="search" value="{{ query }}" placeholder="Search student..."
+                    class="w-full sm:w-64 rounded-xl border border-slate-200 px-4 py-2.5 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100">
+
+                <button type="submit"
+                    class="rounded-xl bg-indigo-600 px-4 py-2.5 text-white text-sm hover:bg-indigo-700">
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+
+            <table class="w-full text-left text-sm">
+
+                <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+
+                    <tr>
+                        <th class="px-6 py-4">Name</th>
+                        <th class="px-6 py-4">Email</th>
+                        <th class="px-6 py-4">Subject</th>
+                        <th class="px-6 py-4">Deperment</th>
+                        <th class="px-6 py-4">Gender</th>                        
+                        <th class="px-6 py-4">City</th>
+                        <th class="px-6 py-4 text-center">Action</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody class="divide-y divide-slate-100">
+
+                    {% for student in students %}
+
+                    <tr class="hover:bg-slate-50">
+
+                        <!-- Name -->
+                        <td class="px-6 py-4 font-semibold text-slate-800">
+                            {{ student.name }}
+                        </td>
+
+
+                        <!-- Email -->
+                        <td class="px-6 py-4 text-slate-500">
+                            {{ student.email }}
+                        </td>
+
+
+                        <!-- Subject -->
+                        <td class="px-6 py-4">
+
+                            {% if student.subject == 'Python' %}
+
+                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                                {{ student.get_subject_display }}
+                            </span>
+
+                            {% elif student.subject == 'Java' %}
+
+                            <span class="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+                                {{ student.get_subject_display }}
+                            </span>
+
+                            {% elif student.subject == 'Tailwindcss' %}
+
+                            <span class="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
+                                {{ student.get_subject_display }}
+                            </span>
+
+                            {% elif student.subject == 'PHP' %}
+
+                            <span class="rounded-full bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700">
+                                {{ student.get_subject_display }}
+                            </span>
+
+                            {% else %}
+
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                                {{ student.get_subject_display }}
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="px-6 py-4">
+                            {{ student.deparment.name|default:"No Department" }}
+                        </td>
+
+                         <td class="px-6 py-4">
+
+                            {% if student.gender == 'male' %}
+
+                            <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                                {{ student.get_gender_display }}
+                            </span>
+
+                            {% elif student.gender == 'female' %}
+
+                           
+                            <span class="rounded-full bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-700">
+                                {{ student.get_gender_display }}
+                            </span>
+
+                            {% else %}
+                                pass
+
+                            {% endif %}
+
+                        </td>
+                        <td class="px-6 py-4">
+                            {{ student.city.name|default:"No City" }}
+                        </td>
+
+
+                        <!-- Actions -->
+                        <td class="px-6 py-4">
+
+                            <div class="flex items-center justify-center gap-2">
+
+                                <!-- View -->
+                                {% if perms.base.view_student %}
+
+                                <a href="{% url 'stu_view' student.id %}"
+                                    class="rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 px-3 py-2 text-xs font-semibold">
+
+                                    <i class="fa-solid fa-eye"></i>
+                                    View
+
+                                </a>
+
+                                {% endif %}
+
+
+                                <!-- Edit -->
+                                {% if perms.base.change_student %}
+
+                                <a href="{% url 'stu_update' student.id %}"
+                                    class="rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 px-3 py-2 text-xs font-semibold">
+
+                                    <i class="fa-solid fa-pen"></i>
+                                    Edit
+
+                                </a>
+
+                                {% endif %}
+
+
+                                <!-- Delete -->
+                                {% if perms.base.delete_student %}
+
+                                <a href="{% url 'stu_delete' student.id %}"
+                                    class="rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 px-3 py-2 text-xs font-semibold">
+
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+
+                                </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="5" class="px-6 py-10 text-center text-slate-400">
+
+                            <i class="fa-solid fa-user-slash text-3xl mb-3"></i>
+
+                            <p>
+                                No students found.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Footer -->
+        <div class="border-t border-slate-100 px-6 py-4">
+
+            <p class="text-sm text-slate-500">
+
+                Showing {{ students|length }} students
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

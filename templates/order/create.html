@@ -1,0 +1,296 @@
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+<div class="mx-auto max-w-4xl py-6">
+
+    <!-- Page Header -->
+    <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+
+        <div>
+            <div class="mb-3 flex items-center gap-2">
+                <span class="h-1 w-9 rounded-full bg-indigo-600"></span>
+                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-indigo-600">
+                    {{ user.get_full_name|default:user.username}} Management
+                </span>
+            </div>
+
+            <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
+                {{ title }}
+            </h1>
+
+            <p class="mt-2 text-sm text-slate-500">
+                Create and manage your customer orders with ease.
+            </p>
+        </div>
+
+        <a href="{% url 'orders' %}"
+           class="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-indigo-600">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Orders
+
+        </a>
+
+    </div>
+
+
+    <!-- Main Card -->
+    <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
+
+        <!-- Gradient Header -->
+        <div class="relative overflow-hidden bg-gradient-to-br from-indigo-700 via-indigo-600 to-violet-700 px-6 py-8 md:px-10">
+
+            <div class="relative z-10 flex items-center gap-5">
+
+                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-white shadow-lg backdrop-blur-md">
+                    <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                </div>
+
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigo-200">
+                        Order Management
+                    </span>
+
+                    <h2 class="mt-1 text-xl font-extrabold text-white md:text-2xl">
+                        Order Information
+                    </h2>
+
+                    <p class="mt-1 text-sm text-indigo-100">
+                        Enter customer and payment details.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Decorative Background -->
+            <div class="absolute -right-12 -top-24 h-64 w-64 rounded-full border-[30px] border-white/10"></div>
+
+            <div class="absolute -right-5 -bottom-24 h-48 w-48 rounded-full bg-white/10 blur-2xl"></div>
+
+        </div>
+
+
+        <!-- Form Body -->
+        <form method="POST" class="p-6 md:p-10">
+
+            {% csrf_token %}
+
+            <!-- Non Field Errors -->
+            {% if form.non_field_errors %}
+            <div class="mb-6 flex items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-600">
+
+                <i class="fa-solid fa-circle-exclamation mt-0.5"></i>
+
+                {{ form.non_field_errors }}
+
+            </div>
+            {% endif %}
+
+
+            <!-- Section Heading -->
+            <div class="mb-8 flex items-center gap-3">
+
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <i class="fa-solid fa-file-invoice text-lg"></i>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-slate-800">
+                        Basic Details
+                    </h3>
+
+                    <p class="mt-1 text-xs text-slate-400">
+                        Customer and payment information
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Form Fields -->
+            <div class="grid grid-cols-1 gap-x-7 gap-y-6 md:grid-cols-2">
+
+                {% for field in form %}
+
+                <div class="min-w-0 {% if field.name == 'customer' %}md:col-span-2{% endif %}">
+
+                    <!-- Label -->
+                    <label for="{{ field.id_for_label }}"
+                        class="mb-2 flex items-center gap-2 text-sm font-bold text-slate-700">
+
+                        {% if field.name == 'customer' %}
+                            <i class="fa-solid fa-user text-indigo-500"></i>
+                        {% elif field.name == 'order_id' %}
+                            <i class="fa-solid fa-hashtag text-indigo-500"></i>
+                        {% elif field.name == 'amount' %}
+                            <i class="fa-solid fa-dollar-sign text-indigo-500"></i>
+                        {% elif field.name == 'status' %}
+                            <i class="fa-solid fa-circle-check text-indigo-500"></i>
+                        {% endif %}
+
+                        {{ field.label }}
+
+                        {% if field.field.required %}
+                            <span class="text-rose-500">*</span>
+                        {% endif %}
+
+                    </label>
+
+
+                    <!-- Input -->
+                    <div class="
+                        [&_input]:w-full
+                        [&_input]:rounded-xl
+                        [&_input]:border
+                        [&_input]:border-slate-200
+                        [&_input]:bg-slate-50
+                        [&_input]:px-4
+                        [&_input]:py-3.5
+                        [&_input]:text-sm
+                        [&_input]:text-slate-800
+                        [&_input]:outline-none
+                        [&_input]:transition-all
+                        [&_input]:duration-200
+                        [&_input]:placeholder:text-slate-400
+                        [&_input]:hover:border-indigo-300
+                        [&_input]:focus:border-indigo-500
+                        [&_input]:focus:bg-white
+                        [&_input]:focus:ring-4
+                        [&_input]:focus:ring-indigo-100
+
+                        [&_select]:w-full
+                        [&_select]:rounded-xl
+                        [&_select]:border
+                        [&_select]:border-slate-200
+                        [&_select]:bg-slate-50
+                        [&_select]:px-4
+                        [&_select]:py-3.5
+                        [&_select]:text-sm
+                        [&_select]:text-slate-800
+                        [&_select]:outline-none
+                        [&_select]:cursor-pointer
+                        [&_select]:transition-all
+                        [&_select]:hover:border-indigo-300
+                        [&_select]:focus:border-indigo-500
+                        [&_select]:focus:bg-white
+                        [&_select]:focus:ring-4
+                        [&_select]:focus:ring-indigo-100
+
+                        [&_textarea]:w-full
+                        [&_textarea]:rounded-xl
+                        [&_textarea]:border
+                        [&_textarea]:border-slate-200
+                        [&_textarea]:bg-slate-50
+                        [&_textarea]:px-4
+                        [&_textarea]:py-3.5
+                        [&_textarea]:text-sm
+                        [&_textarea]:outline-none
+                        [&_textarea]:transition-all
+                        [&_textarea]:focus:border-indigo-500
+                        [&_textarea]:focus:ring-4
+                        [&_textarea]:focus:ring-indigo-100
+                    ">
+
+                        {{ field }}
+
+                    </div>
+
+
+                    <!-- Help Text -->
+                    {% if field.help_text %}
+                    <p class="mt-2 text-xs text-slate-400">
+                        {{ field.help_text }}
+                    </p>
+                    {% endif %}
+
+
+                    <!-- Validation Errors -->
+                    {% if field.errors %}
+                    <div class="mt-2 flex items-center gap-2 text-xs font-semibold text-rose-500">
+
+                        <i class="fa-solid fa-circle-exclamation"></i>
+
+                        {{ field.errors|striptags }}
+
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Security Notice -->
+            <div class="mt-10 flex items-start gap-4 rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50 to-violet-50 p-5">
+
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-indigo-600 shadow-sm">
+
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-indigo-900">
+                        Secure Order Management
+                    </h4>
+
+                    <p class="mt-1 text-xs leading-relaxed text-indigo-700">
+                        Please review all order details carefully before submitting.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Action Buttons -->
+            <div class="mt-9 flex flex-col-reverse gap-3 border-t border-slate-100 pt-7 sm:flex-row sm:items-center sm:justify-between">
+
+                <!-- Cancel -->
+                <a href="{% url 'orders' %}"
+                   class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-bold text-slate-600 transition duration-200 hover:border-slate-300 hover:bg-slate-50">
+
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancel
+
+                </a>
+
+
+                <!-- Submit -->
+                <button type="submit"
+                    class="group inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-9 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-200 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-200 active:translate-y-0">
+
+                    <i class="fa-solid fa-floppy-disk transition group-hover:scale-110"></i>
+
+                    Save Order
+
+                    <i class="fa-solid fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400">
+
+        <i class="fa-solid fa-lock"></i>
+
+        Nimbus Dashboard · Secure Order Management
+
+    </div>
+
+</div>

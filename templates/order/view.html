@@ -1,0 +1,220 @@
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+
+<div class="mx-auto max-w-3xl py-8">
+
+    <!-- Header -->
+    <div class="mb-8 flex items-center justify-between">
+
+        <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">
+                {{ user.get_full_name|default:user.username}} Management
+            </span>
+
+            <h1 class="mt-2 text-3xl font-extrabold text-slate-900">
+                Order Details
+            </h1>
+
+            <p class="mt-2 text-sm text-slate-500">
+                View complete information about this order.
+            </p>
+        </div>
+
+        <a href="{% url 'orders' %}"
+            class="rounded-xl bg-slate-100 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-200">
+            <i class="fa-solid fa-arrow-left mr-2"></i>
+            Back
+        </a>
+
+    </div>
+
+
+    <!-- Main Card -->
+    <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+
+        <!-- Card Header -->
+        <div class="bg-gradient-to-r from-indigo-600 to-violet-600 p-8 text-white">
+
+            <div class="flex items-center gap-4">
+
+                <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20">
+                    <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                </div>
+
+                <div>
+                    <p class="text-sm text-indigo-100">
+                        Order Number
+                    </p>
+
+                    <h2 class="mt-1 text-2xl font-extrabold">
+                        #{{ order.order_id }}
+                    </h2>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Details -->
+        <div class="p-8">
+
+            <h3 class="mb-6 text-lg font-bold text-slate-800">
+                Order Information
+            </h3>
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
+                <!-- Customer -->
+                <div class="rounded-2xl bg-slate-50 p-5">
+
+                    <div class="mb-3 text-indigo-600">
+                        <i class="fa-solid fa-user text-xl"></i>
+                    </div>
+
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Customer
+                    </p>
+
+                    <p class="mt-2 text-lg font-bold text-slate-800">
+                        {{ order.customer }}
+                    </p>
+
+                </div>
+
+
+                <!-- Order ID -->
+                <div class="rounded-2xl bg-slate-50 p-5">
+
+                    <div class="mb-3 text-indigo-600">
+                        <i class="fa-solid fa-hashtag text-xl"></i>
+                    </div>
+
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Order ID
+                    </p>
+
+                    <p class="mt-2 text-lg font-bold text-slate-800">
+                        {{ order.order_id }}
+                    </p>
+
+                </div>
+
+                <!-- City -->
+                <div class="rounded-2xl bg-slate-50 p-5">
+
+                    <div class="mb-3 text-indigo-600">
+                        <i class="fa-solid fa-hashtag text-xl"></i>
+                    </div>
+
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        City
+                    </p>
+
+                    <p class="mt-2 text-lg font-bold text-slate-800">
+                        {{ order.city.name }}
+                    </p>
+
+                </div>
+
+
+                <!-- Amount -->
+                <div class="rounded-2xl bg-slate-50 p-5">
+
+                    <div class="mb-3 text-emerald-600">
+                        <i class="fa-solid fa-dollar-sign text-xl"></i>
+                    </div>
+
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Amount
+                    </p>
+
+                    <p class="mt-2 text-2xl font-extrabold text-slate-900">
+                        ${{ order.amount|floatformat:2 }}
+                    </p>
+
+                </div>
+
+
+                <!-- Status -->
+                <div class="rounded-2xl bg-slate-50 p-5">
+
+                    <div class="mb-3 text-indigo-600">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                    </div>
+
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Payment Status
+                    </p>
+
+                    <div class="mt-3">
+
+                        {% if order.status == 'Paid' %}
+
+                        <span class="rounded-full bg-emerald-100 px-4 py-2 text-sm font-bold text-emerald-700">
+                            <i class="fa-solid fa-check mr-1"></i>
+                            Paid
+                        </span>
+
+                        {% elif order.status == 'Pending' %}
+
+                        <span class="rounded-full bg-amber-100 px-4 py-2 text-sm font-bold text-amber-700">
+                            <i class="fa-solid fa-clock mr-1"></i>
+                            Pending
+                        </span>
+
+                        {% elif order.status == 'Refunded' %}
+
+                        <span class="rounded-full bg-rose-100 px-4 py-2 text-sm font-bold text-rose-700">
+                            <i class="fa-solid fa-rotate-left mr-1"></i>
+                            Refunded
+                        </span>
+
+                        {% else %}
+
+                        <span class="rounded-full bg-slate-200 px-4 py-2 text-sm font-bold text-slate-700">
+                            {{ order.status }}
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="mt-8 flex flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row">
+
+                <a href="{% url 'update' order.id %}"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-indigo-700">
+
+                    <i class="fa-solid fa-pen"></i>
+                    Edit Order
+
+                </a>
+
+                <a href="{% url 'orders' %}"
+                    class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-100 px-6 py-3.5 text-sm font-bold text-slate-600 transition hover:bg-slate-200">
+
+                    <i class="fa-solid fa-list"></i>
+                    All Orders
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

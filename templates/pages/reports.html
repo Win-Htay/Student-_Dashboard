@@ -1,0 +1,54 @@
+
+{% extends 'common.html' %}
+
+{% block title %}Orders | ERROR Dashboard{% endblock %}
+
+{% block content %}
+     
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+    // Search Orders
+    const searchInput = document.getElementById('orderSearch');
+
+    searchInput.addEventListener('input', function () {
+
+        const searchValue = this.value.toLowerCase();
+
+        const rows = document.querySelectorAll('.order-row');
+
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+
+            const text = row.textContent.toLowerCase();
+
+            if (text.includes(searchValue)) {
+
+                row.style.display = '';
+
+                visibleCount++;
+
+            } else {
+
+                row.style.display = 'none';
+
+            }
+
+        });
+
+        const noResult = document.getElementById('noSearchResult');
+
+        noResult.classList.toggle('hidden', visibleCount !== 0);
+
+    });
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% load static %}
+<header class="sticky top-0 z-30 border-b border-slate-200 bg-white/80 backdrop-blur-md">
+
+    <div class="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+
+        <button onclick="toggleSidebar()" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden">
+            ☰
+        </button>
+
+        <div>
+            <h1 class="text-base font-semibold text-slate-900">
+                Dashboard
+            </h1>
+            <p class="text-xs text-slate-500">
+                Welcome back,
+                <span class="hidden sm:block text-sm font-semibold">
+                    {{ user.get_full_name|default:user.username }}
+                </span>
+
+            </p>
+        </div>
+
+        <div class="ml-auto flex items-center gap-3">
+
+            <input type="text" placeholder="Search..."
+                class="hidden md:block rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm">
+
+            <button class="rounded-lg p-2 hover:bg-slate-100">
+                🔔
+            </button>
+
+            {% load static %}
+
+            <div class="flex items-center gap-3">
+
+                {% if user.is_authenticated %}
+
+                <!-- Profile Image -->
+                <img src="{% static 'images/logo.jpg' %}" class="h-8 w-8 rounded-full object-cover" alt="Profile">
+
+                <!-- Username -->
+                <span class="hidden sm:block text-sm font-semibold">
+                    {{ user.get_full_name|default:user.username }}
+                </span>
+
+                <!-- Logout Button -->
+                <form method="POST" action="{% url 'user_logout' %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="text-sm text-red-500 hover:text-red-700 font-semibold">
+                        Logout
+                    </button>
+                </form>
+
+                {% else %}
+
+                <!-- Login Link -->
+                <a href="{% url 'login' %}" class="text-sm font-semibold text-blue-600 hover:text-blue-800">
+                    Login
+                </a>
+
+                <!-- Register Link -->
+                <a href="{% url 'register' %}" class="text-sm font-semibold text-green-600 hover:text-green-800">
+                    Register
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+</header>
